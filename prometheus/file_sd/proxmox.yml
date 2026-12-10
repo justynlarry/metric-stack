@@ -39,3 +39,18 @@
 #    host: proxmox03
 #    role: proxmox_ve
 #    exporter: proxmox
+
+# proxmox04 - standalone Proxmox host, NOT part of the proxmox01-03 cluster,
+# so its /pve endpoint only reports its own metrics - no triplication risk,
+# safe to leave uncommented on its own.
+- targets:
+    - 192.0.2.13:9221
+  labels:
+    tenant: homelab
+    cluster: homelab-physical
+    instance: proxmox04
+    environment: server
+    platform: proxmox_ve
+    host: proxmox04
+    role: proxmox_ve
+    exporter: proxmox

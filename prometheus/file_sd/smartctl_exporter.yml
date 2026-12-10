@@ -37,14 +37,26 @@
     exporter: smartctl
 
 - targets:
-    - 192.0.2.20:9633
+    - 192.0.2.13:9633
   labels:
-    tenant: irin
-    cluster: irin-production
-    instance: irin-svr01
+    tenant: homelab
+    cluster: homelab-physical
+    instance: proxmox04
+    platform: proxmox_ve
+    host: proxmox04
+    role: proxmox_ve
+    environment: production
+    exporter: smartctl
+
+- targets:
+    - 192.0.2.14:9633
+  labels:
+    tenant: homelab
+    cluster: homelab-physical
+    instance: devbox01
     platform: metal
-    host: irin-svr01
-    role: monitor-svr
+    host: devbox01
+    role: app-server
     environment: production
     exporter: smartctl
 
@@ -57,17 +69,5 @@
     platform: metal
     host: irin-svr02
     role: monitor-svr
-    environment: production
-    exporter: smartctl
-
-- targets:
-    - 192.0.2.22:9633
-  labels:
-    tenant: irin
-    cluster: irin-production
-    instance: irin-dev01
-    platform: metal
-    host: irin-dev01
-    role: dev-svr
     environment: production
     exporter: smartctl

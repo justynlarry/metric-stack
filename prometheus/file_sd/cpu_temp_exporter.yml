@@ -35,3 +35,15 @@
     host: proxmox03
     role: proxmox_ve
     exporter: cpu_temp_exporter
+
+- targets:
+    - 192.0.2.13:8001
+  labels:
+    tenant: homelab
+    cluster: homelab-physical
+    instance: proxmox04
+    environment: server
+    platform: proxmox_ve
+    host: proxmox04
+    role: proxmox_ve
+    exporter: cpu_temp_exporter

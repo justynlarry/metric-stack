@@ -15,18 +15,6 @@
 # Prometheus Node Exporter for Bare Metal Servers
 
 - targets:
-    - 192.0.2.20:9100
-  labels:
-    tenant: irin
-    cluster: irin-production
-    instance: irin-svr01
-    environment: production
-    platform: metal
-    host: irin-svr01
-    role: irin-stack
-    exporter: node
-
-- targets:
     - 192.0.2.21:9100
   labels:
     tenant: irin
@@ -38,16 +26,30 @@
     role: irin-stack
     exporter: node
 
+# Homelab tenant - proxmox04 (standalone Proxmox host, not part of the
+# proxmox01-03 cluster) and devbox01 (bare metal, hosts a dev app)
 - targets:
-    - 192.0.2.22:9100
+    - 192.0.2.13:9100
   labels:
-    tenant: irin
-    cluster: irin-production
-    instance: irin-dev01
+    tenant: homelab
+    cluster: homelab-physical
+    instance: proxmox04
+    environment: production
+    platform: proxmox_ve
+    host: proxmox04
+    role: proxmox_ve
+    exporter: node
+
+- targets:
+    - 192.0.2.14:9100
+  labels:
+    tenant: homelab
+    cluster: homelab-physical
+    instance: devbox01
     environment: production
     platform: metal
-    host: irin-dev01
-    role: irin-stack
+    host: devbox01
+    role: app-server
     exporter: node
 
 - targets:

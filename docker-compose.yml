@@ -145,8 +145,12 @@ services:
     image: ghcr.io/google/cadvisor:v0.60.3@sha256:c4c44a8d178a1f3985d4aec9f0876a313cc7833ee07fe1d0d8ec63707ef7d69f
     container_name: cadvisor
     privileged: true
+    command:
+      - "--housekeeping_interval=30s"
+      - "--docker_only=true"
+      - "--disable_metrics=advtcp,cpu_topology,cpuset,disk,diskIO,hugetlb,memory_numa,percpu,process,referenced_memory,resctrl,sched,tcp,udp"
     ports:
-      - "8080:8080"
+      - "9339:8080"
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -158,7 +162,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 256M
+          memory: 512M
 
 volumes:
   prometheus-data:

@@ -50,3 +50,6 @@ prometheus/file_sd/prom_nodes.yml
 prometheus/file_sd/smartctl_exporter.yml
 prometheus/file_sd/proxmox.yml
 prometheus/file_sd/cpu_temp_exporter.yml
+
+# Netbox API token for the netbox_sd_test scrape job
+prometheus/file_sd/netbox_token.txt

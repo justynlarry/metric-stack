@@ -36,6 +36,18 @@ scrape_configs:
         # How often to re-read the file for changes
         refresh_interval: 30s
 
+  # Netbox Scrape Config
+  - job_name: "netbox_sd_test"
+    http_sd_configs:
+      - url: "http://192.168.0.36:8000/api/dcim/devices/?export=prometheus-sd"
+        refresh_interval: 30s
+        authorization:
+          type: "Bearer"
+          credentials_file: /etc/prometheus/file_sd/netbox_token.txt
+    relabel_configs:
+      - source_labels: [host]
+        target_label: instance
+
   # Blackbox - Monitor external websites
   # Add new domains to /etc/prometheus/file_sd/blackbox_addr.yml
   - job_name: 'blackbox'

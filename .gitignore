@@ -41,3 +41,12 @@ prometheus/web-config.yml
 
 # Internal ops notes - real IPs/hostnames, not for the public repo
 CLAUDE.md
+
+# Live scrape target inventory - real IPs/hostnames, kept local-only.
+# The public repo's git history retains the last sanitized example
+# versions of these files for reference; this host's live copies
+# diverge from them intentionally and must never be re-committed.
+prometheus/file_sd/prom_nodes.yml
+prometheus/file_sd/smartctl_exporter.yml
+prometheus/file_sd/proxmox.yml
+prometheus/file_sd/cpu_temp_exporter.yml

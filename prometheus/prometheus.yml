@@ -39,7 +39,7 @@ scrape_configs:
   # Netbox Scrape Config
   - job_name: "netbox_sd_test"
     http_sd_configs:
-      - url: "http://host.docker.internal:8000/api/dcim/devices/?export=prometheus-sd"
+      - url: "http://netbox:8080/api/dcim/devices/?export=prometheus-sd"
         refresh_interval: 30s
         authorization:
           type: "Bearer"

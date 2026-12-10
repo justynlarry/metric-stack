@@ -38,3 +38,6 @@ alertmanager/config.yml
 
 # Prometheus Auth Config
 prometheus/web-config.yml
+
+# Internal ops notes - real IPs/hostnames, not for the public repo
+CLAUDE.md
